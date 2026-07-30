@@ -53,6 +53,14 @@ export class Command<
         });
     }
 
+    /**
+     * Describes this command as a single {@link CommandDoc}, for building
+     * help text or `--help` output.
+     *
+     * @param prefix - Path tokens to prepend, supplied by an enclosing
+     *   {@link CommandRouter} so nested paths are fully qualified.
+     * @returns A one-element array containing this command's doc.
+     */
     docs(prefix: string[] = []): CommandDoc[] {
         // Drop empty tokens the same way the parser does, so a flags-only or
         // default command (`positionals: ''`) does not emit a stray empty path

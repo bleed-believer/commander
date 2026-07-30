@@ -70,6 +70,12 @@ export class Commander {
         }
     }
 
+    /**
+     * Collects a flattened {@link CommandDoc} list across every registered
+     * target, useful for generating a `help` command or `--help` output.
+     *
+     * @returns The concatenation of all targets' docs, in declaration order.
+     */
     docs(): CommandDoc[] {
         const result: CommandDoc[] = [];
         for (const target of this.#targets) {

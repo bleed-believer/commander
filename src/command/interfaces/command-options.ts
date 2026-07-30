@@ -24,7 +24,8 @@ export interface CommandOptions<
      * - `cmd(alias)` — matches the main name or any alias (e.g. `install(i)`).
      * - `:name` — required string capture.
      * - `:name?` — optional string capture.
-     * - `:name*` — variadic capture, consumes all remaining positionals.
+     * - `:name*` — variadic capture, zero or more values, consumes all remaining positionals.
+     * - `:name+` — variadic capture, one or more values; throws if empty.
      */
     positionals: P;
 

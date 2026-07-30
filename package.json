@@ -28,6 +28,7 @@
     "build:mts": "bleed build --config ./tsconfig.build.json",
     "build:dts": "tsc --project ./tsconfig.build.json && tsc-alias -p ./tsconfig.build.json",
     "build": "node --run build:del && node --run build:dts && node --run build:mts",
+    "check": "tsc --project ./tsconfig.build.json --noEmit",
     "test": "node --import @bleed-believer/cli --test --"
   },
   "devDependencies": {

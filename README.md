@@ -347,6 +347,63 @@ const commander = new Commander([myCommand], {
 await commander.run();
 ```
 
+### Generating help text
+
+`Command`, `CommandRouter`, and `Commander` all expose a `docs()` method that
+flattens the registered targets into a plain, serializable `CommandDoc[]` —
+useful for building a `help` command or `--help` output without re-declaring
+the schema.
+
+```ts
+interface CommandDocFlag {
+    name:        string;                            // kebab-case, as typed on the CLI
+    type:        'boolean' | 'string' | 'number';
+    required:    boolean;
+    description: string | undefined;
+}
+
+interface CommandDoc {
+    path:        string[];   // full token path, including router `path` prefixes
+    description: string | undefined;
+    flags:       CommandDocFlag[];
+}
+```
+
+```ts
+const commander = new Commander([
+    new CommandRouter({
+        path: 'pkg',
+        targets: [
+            new Command({
+                description: 'Install packages',
+                positionals: 'install(i) :packages+',
+                flags: {
+                    saveDev: { type: 'boolean', short: 'D', description: 'Install as dev dependency' }
+                },
+                callback: ...
+            })
+        ]
+    })
+]);
+
+commander.docs();
+// [
+//     {
+//         path: ['pkg', 'install(i)', ':packages+'],
+//         description: 'Install packages',
+//         flags: [
+//             { name: 'save-dev', type: 'boolean', required: false, description: 'Install as dev dependency' }
+//         ]
+//     }
+// ]
+```
+
+`path` mirrors the positionals template tokens verbatim (literals, `alias`
+groups, and `:capture` syntax included) with any enclosing router `path`
+prefixes prepended, so it's suitable both for pretty-printing usage lines and
+for re-parsing programmatically. A flags-only or default command
+(`positionals: ''`) contributes no token to `path`.
+
 ---
 
 ## Complete example
@@ -462,6 +519,7 @@ node mycli.js help
 | `description` | `string \| undefined` | Human-readable summary (read-only). |
 | `positionals` | `P` | Raw positionals template string (read-only). |
 | `run` | `(processLike?: { argv: string[] }) → Promise<CommandResult>` | Match and execute; never throws. |
+| `docs` | `(prefix?: string[]) → CommandDoc[]` | Describe this command as a one-element `CommandDoc[]`. |
 
 ### `CommandRouter`
 
@@ -469,6 +527,7 @@ node mycli.js help
 |---|---|---|
 | `constructor` | `(options: CommandRouterOptions)` | Provide optional `path` and ordered `targets`. |
 | `run` | `(processLike?: { argv: string[] }) → Promise<CommandResult>` | Match and dispatch; never throws. |
+| `docs` | `(prefix?: string[]) → CommandDoc[]` | Flatten all targets' docs, with `path` prepended. |
 
 ### `Commander`
 
@@ -476,6 +535,7 @@ node mycli.js help
 |---|---|---|
 | `constructor` | `(targets: CommanderTarget[], inject?: CommanderInject)` | Ordered list of commands/routers. |
 | `run` | `() → Promise<void>` | Dispatch to targets; **re-throws** errors from results. |
+| `docs` | `() → CommandDoc[]` | Flatten all targets' docs. See [Generating help text](#generating-help-text). |
 
 ### Error classes
 

@@ -36,6 +36,14 @@ export class CommandRouter {
         this.#options = options;
     }
 
+    /**
+     * Collects {@link CommandDoc}s from every target, prepending this
+     * router's `path` (if any) to the given prefix so nested routers produce
+     * fully concatenated paths.
+     *
+     * @param prefix - Path tokens contributed by an enclosing router.
+     * @returns The concatenation of all targets' docs, in declaration order.
+     */
     docs(prefix: string[] = []): CommandDoc[] {
         const pathTokens = this.#options.path ? this.#options.path.split(' ') : [];
         const newPrefix = [...prefix, ...pathTokens];

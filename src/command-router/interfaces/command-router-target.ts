@@ -21,5 +21,10 @@ export interface CommandRouterTarget {
         error?: Error;
     }>;
 
+    /**
+     * Describes this target as one or more {@link CommandDoc}s.
+     *
+     * @param prefix - Path tokens contributed by an enclosing router.
+     */
     docs(prefix?: string[]): CommandDoc[];
 }
