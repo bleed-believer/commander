@@ -358,6 +358,7 @@ the schema.
 interface CommandDocFlag {
     name:        string;                            // kebab-case, as typed on the CLI
     type:        'boolean' | 'string' | 'number';
+    short?:      string;                            // without the dash (e.g. 'D' for -D)
     required:    boolean;
     description: string | undefined;
 }
@@ -392,7 +393,7 @@ commander.docs();
 //         path: ['pkg', 'install(i)', ':packages+'],
 //         description: 'Install packages',
 //         flags: [
-//             { name: 'save-dev', type: 'boolean', required: false, description: 'Install as dev dependency' }
+//             { name: 'save-dev', type: 'boolean', short: 'D', required: false, description: 'Install as dev dependency' }
 //         ]
 //     }
 // ]

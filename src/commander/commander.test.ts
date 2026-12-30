@@ -48,6 +48,7 @@ describe('Commander', () => {
                         {
                             name: 'beta',
                             type: 'boolean',
+                            short: undefined,
                             required: false,
                             description: 'Installs a beta version',
                         }
@@ -156,7 +157,30 @@ describe('Commander', () => {
                     path: [ 'deploy' ],
                     description: 'Deploy the app',
                     flags: [
-                        { name: 'env', type: 'string', required: true, description: 'Target environment' }
+                        { name: 'env', type: 'string', short: undefined, required: true, description: 'Target environment' }
+                    ]
+                }
+            ]);
+        });
+
+        it('flag shorthand is reflected in docs', (t: it.TestContext) => {
+            const app = new Commander([
+                new Command({
+                    description: 'Install packages',
+                    positionals: 'install',
+                    flags: {
+                        saveDev: { type: 'boolean', short: 'D', description: 'Install as dev dependency' }
+                    },
+                    callback: _ => noop
+                })
+            ]);
+
+            t.assert.deepStrictEqual(app.docs(), [
+                {
+                    path: [ 'install' ],
+                    description: 'Install packages',
+                    flags: [
+                        { name: 'save-dev', type: 'boolean', short: 'D', required: false, description: 'Install as dev dependency' }
                     ]
                 }
             ]);
@@ -181,9 +205,9 @@ describe('Commander', () => {
                     path: [ 'build' ],
                     description: 'Build the project',
                     flags: [
-                        { name: 'watch',   type: 'boolean', required: false, description: 'Watch mode'      },
-                        { name: 'target',  type: 'string',  required: true,  description: 'Output target'   },
-                        { name: 'workers', type: 'number',  required: false, description: 'Worker threads'  }
+                        { name: 'watch',   type: 'boolean', short: undefined, required: false, description: 'Watch mode'      },
+                        { name: 'target',  type: 'string',  short: undefined, required: true,  description: 'Output target'   },
+                        { name: 'workers', type: 'number',  short: undefined, required: false, description: 'Worker threads'  }
                     ]
                 }
             ]);
@@ -219,7 +243,7 @@ describe('Commander', () => {
                     path: [],
                     description: 'Build everything',
                     flags: [
-                        { name: 'dry-run', type: 'boolean', required: false, description: 'Do not write output' }
+                        { name: 'dry-run', type: 'boolean', short: undefined, required: false, description: 'Do not write output' }
                     ]
                 }
             ]);
@@ -242,7 +266,7 @@ describe('Commander', () => {
                     path: [ 'serve' ],
                     description: 'Serve the app',
                     flags: [
-                        { name: 'max-connections', type: 'number', required: false, description: 'Connection cap' }
+                        { name: 'max-connections', type: 'number', short: undefined, required: false, description: 'Connection cap' }
                     ]
                 }
             ]);

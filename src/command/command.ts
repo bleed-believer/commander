@@ -71,6 +71,7 @@ export class Command<
         const flags = Object.entries(this.#options.flags ?? {}).map(([name, descriptor]) => ({
             name: camelToKebab(name),
             type: descriptor.type,
+            short: descriptor.short,
             required: descriptor.required ?? false,
             description: descriptor.description,
         }));

@@ -6,6 +6,9 @@ export interface CommandDocFlag {
     /** Declared flag type, mirrored from {@link FlagDescriptor.type}. */
     type: 'boolean' | 'string' | 'number';
 
+    /** Single-character shorthand without the dash (e.g. `D` for `-D`), mirrored from {@link FlagDescriptor.short}. `undefined` if none was given. */
+    short?: string;
+
     /** `true` if the flag is required, mirrored from {@link FlagDescriptor.required} (defaults to `false` when unset). */
     required: boolean;
 
